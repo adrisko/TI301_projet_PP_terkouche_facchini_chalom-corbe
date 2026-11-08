@@ -9,14 +9,15 @@
 #include "queue.h"
 #include "alea.h"
 
-// prototypes des fonctions locales
+
+//fonction local
+
 float clampDirection(float);
 
-// code des fonctions locales
 int canGrow(float probabilite) {
     return (randomReal() < probabilite / 100.0);
 }
-
+//fonction crée
 int howManyBranches(float p1, float p2) {
     double u = randomReal();
 

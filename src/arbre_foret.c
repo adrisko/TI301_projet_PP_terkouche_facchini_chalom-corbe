@@ -44,3 +44,47 @@ int countBuds(t_rameau *r)
     }
     return total;
 }
+float computeTop(t_rameau *r)
+{
+    float ymax = r->y;
+    float y;
+    int i;
+
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        y = computeTop(r->p_fils[i]);
+        if (y > ymax)
+            ymax = y;
+    }
+    return ymax;
+}
+
+float computeXMin(t_rameau *r)
+{
+    float xmin = r->x;
+    float x;
+    int i;
+
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        x = computeXMin(r->p_fils[i]);
+        if (x < xmin)
+            xmin = x;
+    }
+    return xmin;
+}
+
+float computeXMax(t_rameau *r)
+{
+    float xmax = r->x;
+    float x;
+    int i;
+
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        x = computeXMax(r->p_fils[i]);
+        if (x > xmax)
+            xmax = x;
+    }
+    return xmax;
+}

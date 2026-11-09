@@ -100,3 +100,26 @@ void freeBranches(t_rameau *r)
     free(r->p_fils);
     free(r);
 }
+
+t_arbre_foret createForestTree(int id, float x, float y, int seed)
+{
+    t_arbre_foret a;
+
+    a.step = createTreeStep(x, y, seed);
+    a.id = id;
+    a.hauteur = 0;
+    a.cime = y;
+    a.xmin = x;
+    a.xmax = x;
+    a.nb_bourgeons = 1;
+    a.tronque = 0;
+
+    return a;
+}
+
+void freeForestTree(t_arbre_foret *a)
+{
+    clearBuds(&(a->step));
+    freeBranches(a->step.arbre.pied);
+    a->step.arbre.pied = NULL;
+}

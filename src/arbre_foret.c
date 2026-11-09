@@ -175,3 +175,33 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
     /* b n'est plus un bourgeon, mais ses n fils en sont */
     a->nb_bourgeons = a->nb_bourgeons - 1 + n;
 }
+
+void growSeason(t_arbre_foret *a, double lumiere)
+{
+    t_queue nouvelle = createEmptyQueue();
+    t_rameau *b;
+    int n;
+    int i;
+
+    a->step.saison = a->step.saison + 1;
+
+    while (!isEmptyQueue(a->step.bourgeons))
+    {
+        b = dequeue(&(a->step.bourgeons));
+
+        if (canGrowInLight(lumiere))
+        {
+            n = howManyBranchesInLight(lumiere);
+            growBudInLight(a, b, n, lumiere);
+            for (i = 0; i < n; i++)
+            {
+                enqueue(&nouvelle, b->p_fils[i]);
+            }
+        }
+        else
+        {
+            enqueue(&nouvelle, b);
+        }
+    }
+    a->step.bourgeons = nouvelle;
+}

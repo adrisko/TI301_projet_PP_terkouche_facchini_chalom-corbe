@@ -88,3 +88,15 @@ float computeXMax(t_rameau *r)
     }
     return xmax;
 }
+
+void freeBranches(t_rameau *r)
+{
+    int i;
+
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        freeBranches(r->p_fils[i]);
+    }
+    free(r->p_fils);
+    free(r);
+}

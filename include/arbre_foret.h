@@ -29,4 +29,7 @@ void freeBranches(t_rameau *r);
 t_arbre_foret createForestTree(int id, float x, float y, int seed);
 void freeForestTree(t_arbre_foret *a);
 
+/* étape 3 : pousser avec une lumière donnée */
+void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere);
+
 #endif //FORET_ARBRE_FORET_H

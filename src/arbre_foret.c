@@ -2,6 +2,11 @@
 
 #include <stdlib.h>
 #include "arbre_foret.h"
+#include "croissance.h"
+#include "croissance_lumiere.h"
+#include "alea.h"
+
+float clampDirection(float);
 
 int countBranches(t_rameau *r)
 {
@@ -122,4 +127,51 @@ void freeForestTree(t_arbre_foret *a)
     clearBuds(&(a->step));
     freeBranches(a->step.arbre.pied);
     a->step.arbre.pied = NULL;
+}
+
+void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
+{
+    int i;
+    int cote;
+    float dir, angle, u, longueur;
+    t_rameau *fils;
+
+    b->p_fils = malloc(n * sizeof(t_rameau *));
+    b->nb_fils = n;
+
+    for (i = 0; i < n; i++)
+    {
+        if (i == 0)
+        {
+            dir = b->dir + randomBetween(-10.0, 10.0);
+        }
+        else
+        {
+            cote = randomInt(2);
+            angle = randomBetween(30.0, 60.0);
+            if (cote == 0)
+                dir = b->dir - angle;
+            else
+                dir = b->dir + angle;
+        }
+        u = randomBetween(0.7, 1.3);
+        longueur = (0.5 + 0.5 * lumiere) * u;
+
+        dir = clampDirection(dir);
+        fils = growBranch(&(a->step.arbre), b, a->step.saison, dir, longueur);
+        b->p_fils[i] = fils;
+
+        /* mise à jour des mesures avec le nouveau rameau */
+        if (fils->gen > a->hauteur)
+            a->hauteur = fils->gen;
+        if (fils->y > a->cime)
+            a->cime = fils->y;
+        if (fils->x < a->xmin)
+            a->xmin = fils->x;
+        if (fils->x > a->xmax)
+            a->xmax = fils->x;
+    }
+
+    /* b n'est plus un bourgeon, mais ses n fils en sont */
+    a->nb_bourgeons = a->nb_bourgeons - 1 + n;
 }

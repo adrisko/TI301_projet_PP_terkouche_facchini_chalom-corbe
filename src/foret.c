@@ -68,3 +68,22 @@ t_foret createForest(int K, int E, int HMAX, double A, int P_max)
 
     return f;
 }
+
+void addToGrid(t_foret *f, t_rameau *r)
+{
+    int rangee = rowOf(f, r->y);
+    int colonne = columnOf(f, r->x);
+
+    f->occupation[rangee][colonne] = f->occupation[rangee][colonne] + 1;
+}
+
+void addTreeToGrid(t_foret *f, t_rameau *r)
+{
+    int i;
+
+    addToGrid(f, r);
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        addTreeToGrid(f, r->p_fils[i]);
+    }
+}

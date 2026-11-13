@@ -71,8 +71,21 @@ int main(void)
     freeBranches(g.arbres[0].step.arbre.pied);
     freeArrays(&g);
 
-    // À ÉCRIRE : deux ou trois autres cas construits à la main, dont un rameau d'altitude supérieure à HMAX
-    //    (il est compté dans la dernière rangée)
+    // cas construits à la main : forêt de 6 colonnes et 4 rangées
+    g = createForest(2, 3, 4, 0.5, 20000);
+    t_rameau *r1 = createBranch(2.5, 1.2, 0, 1, 0, 0, 0);      // rameau ordinaire
+    t_rameau *r2 = createBranch(4.3, 10.0, 0, 1, 0, 0, 1);     // altitude au-dessus de HMAX
+    t_rameau *r3 = createBranch(-0.5, 2.4, 0, 1, 0, 0, 2);     // x négatif : la forêt fait le tour
+    addToGrid(&g, r1);
+    addToGrid(&g, r2);
+    addToGrid(&g, r3);
+    printf("cas à la main : case (1;2) = %d, case (3;4) = %d, case (2;5) = %d\n",
+           g.occupation[1][2], g.occupation[3][4], g.occupation[2][5]);
+    printf("attendu :       case (1;2) = 1, case (3;4) = 1, case (2;5) = 1\n");
+    free(r1);
+    free(r2);
+    free(r3);
+    freeArrays(&g);
 
     return 0;
 }

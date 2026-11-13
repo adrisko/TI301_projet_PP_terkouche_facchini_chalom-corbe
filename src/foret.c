@@ -1,6 +1,7 @@
 /* foret.c : partie 2, étapes 4 à 6 — la forêt, ses grilles d'occupation et de lumière, sa pousse (code fourni, à compléter) */
 
 #include <math.h>
+#include <stdlib.h>
 #include "foret.h"
 
 /* ---------------------------------------------------------------- code fourni */
@@ -35,3 +36,54 @@ int rowOf(t_foret *f, float y)
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+
+t_foret createForest(int K, int E, int HMAX, double A, int P_max)
+{
+    t_foret f;
+    int r, c;
+
+    f.K = K;
+    f.E = E;
+    f.C = K * E;
+    f.HMAX = HMAX;
+    f.A = A;
+    f.P_max = P_max;
+    f.saison = 0;
+
+    f.arbres = malloc(K * sizeof(t_arbre_foret));
+
+    /* d'abord le tableau des HMAX rangées, puis chaque rangée de C cases */
+    f.occupation = malloc(HMAX * sizeof(int *));
+    f.lumiere = malloc(HMAX * sizeof(double *));
+    for (r = 0; r < HMAX; r++)
+    {
+        f.occupation[r] = malloc(f.C * sizeof(int));
+        f.lumiere[r] = malloc(f.C * sizeof(double));
+        for (c = 0; c < f.C; c++)
+        {
+            f.occupation[r][c] = 0;
+            f.lumiere[r][c] = 1.0;
+        }
+    }
+
+    return f;
+}
+
+void addToGrid(t_foret *f, t_rameau *r)
+{
+    int rangee = rowOf(f, r->y);
+    int colonne = columnOf(f, r->x);
+
+    f->occupation[rangee][colonne] = f->occupation[rangee][colonne] + 1;
+}
+
+void addTreeToGrid(t_foret *f, t_rameau *r)
+{
+    int i;
+
+    addToGrid(f, r);
+    for (i = 0; i < r->nb_fils; i++)
+    {
+        addTreeToGrid(f, r->p_fils[i]);
+    }
+}

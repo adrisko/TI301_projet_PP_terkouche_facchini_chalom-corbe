@@ -50,10 +50,39 @@ int main(void)
     }
     printf("attendu : identique pour les trois ; arbre_grand 5518 rameaux ; cime d'arbre_petit 4,130 (4,135 pour l'arbre lu)\n");
 
-    // 2. À ÉCRIRE : le test automatique de la validation de l'étape 3
-    //    pour 100 graines, 20 saisons, avec L = 1 puis L = 0,5 : après chaque saison, les mesures tenues à jour
-    //    sont exactement celles des fonctions récursives, la hauteur ne dépasse pas le numéro de la saison
-    //    et elle augmente d'au plus 1 ; affichez le nombre de problèmes trouvés (attendu : 0)
+    // 2. test automatique : 100 graines, 20 saisons, avec L = 1 puis L = 0,5
+    {
+        int problemes = 0;
+        int ancienne_hauteur;
+
+        for (int j = 0; j < 2; j++)
+        {
+            for (int graine = 1; graine <= 100; graine++)
+            {
+                a = createForestTree(0, 0, 1, graine);
+                for (int s = 1; s <= 20; s++)
+                {
+                    ancienne_hauteur = a.hauteur;
+                    growSeason(&a, L[j]);
+
+                    if (a.step.arbre.nb_rameaux != countBranches(a.step.arbre.pied))
+                        problemes++;
+                    if (a.hauteur != computeHeight(a.step.arbre.pied))
+                        problemes++;
+                    if (a.cime != computeTop(a.step.arbre.pied))
+                        problemes++;
+                    if (a.xmin != computeXMin(a.step.arbre.pied) || a.xmax != computeXMax(a.step.arbre.pied))
+                        problemes++;
+                    if (a.nb_bourgeons != countBuds(a.step.arbre.pied))
+                        problemes++;
+                    if (a.hauteur > s || a.hauteur > ancienne_hauteur + 1)
+                        problemes++;
+                }
+                freeForestTree(&a);
+            }
+        }
+        printf("test automatique (100 graines, 20 saisons, L = 1 et L = 0,5) : %d problème(s) (attendu : 0)\n", problemes);
+    }
 
     // 3. graine 1, 20 saisons
     for (int j = 0; j < 2; j++)

@@ -5,6 +5,18 @@
 
 /* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
 
+#include "arbre_foret.h"
+
+typedef struct s_foret {
+    int K, E, C, HMAX;          // nombre d'arbres, écartement, nombre de colonnes, nombre de rangées
+    double A;                   // part de lumière retenue par chaque extrémité de rameau
+    int P_max;                  // nombre maximal de rameaux d'un arbre
+    t_arbre_foret *arbres;      // tableau des K arbres
+    int **occupation;           // HMAX x C : nombre d'extrémités de rameaux dans chaque case
+    double **lumiere;           // HMAX x C : lumière reçue dans chaque case
+    int saison;                 // nombre de saisons écoulées
+} t_foret;
+
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
 /***
@@ -24,5 +36,10 @@ int columnOf(t_foret *f, float x);
 int rowOf(t_foret *f, float y);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+
+/* étape 4 : créer la forêt et remplir la grille d'occupation */
+t_foret createForest(int K, int E, int HMAX, double A, int P_max);
+void addToGrid(t_foret *f, t_rameau *r);
+void addTreeToGrid(t_foret *f, t_rameau *r);
 
 #endif //FORET_FORET_H

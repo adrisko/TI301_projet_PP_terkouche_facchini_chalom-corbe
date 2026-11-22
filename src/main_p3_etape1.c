@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
         }
         else
         {
-            printf("Parametre inconnu : %s\n");
+            printf("Parametre inconnu : %s\n",argv[i]);
             ok = 0;
         }
     }

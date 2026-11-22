@@ -48,7 +48,10 @@ int main(int argc, char *argv[])
 
     effectifs = computeHistogram(valeurs, n, nb_classes, &min, &largeur);
     displayHistogram(effectifs, nb_classes, min, largeur);
+    histoToSVG(effectifs, nb_classes, min, largeur, argv[2], nom_svg);
 
+    free(effectifs);
+    free(valeurs);
     return 0;
 }
 #include "statistiques.h"

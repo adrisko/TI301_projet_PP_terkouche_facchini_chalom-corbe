@@ -193,3 +193,49 @@ void growSeasonInForest(t_foret *f, t_arbre_foret *a)
     if (a->step.arbre.nb_rameaux >= f->P_max)
         a->tronque = 1;
 }
+
+void growForestSeason(t_foret *f)
+{
+    int k;
+
+    /* temps 1 : éclairer, avec l'occupation du début de la saison */
+    computeLight(f);
+
+    /* temps 2 : pousser, de l'arbre 0 à l'arbre K - 1 */
+    for (k = 0; k < f->K; k++)
+    {
+        growSeasonInForest(f, &(f->arbres[k]));
+    }
+    f->saison = f->saison + 1;
+}
+
+void simulateForest(t_foret *f, int S)
+{
+    int s;
+
+    for (s = 0; s < S; s++)
+    {
+        growForestSeason(f);
+    }
+}
+
+void freeForest(t_foret *f)
+{
+    int k, r;
+
+    /* d'abord tous les arbres */
+    for (k = 0; k < f->K; k++)
+    {
+        freeForestTree(&(f->arbres[k]));
+    }
+    free(f->arbres);
+
+    /* puis chaque grille : les rangées d'abord, puis le tableau des pointeurs de rangées */
+    for (r = 0; r < f->HMAX; r++)
+    {
+        free(f->occupation[r]);
+        free(f->lumiere[r]);
+    }
+    free(f->occupation);
+    free(f->lumiere);
+}

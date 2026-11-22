@@ -49,5 +49,8 @@ double getLight(t_foret *f, t_rameau *r);
 /* étape 6 : faire pousser une forêt */
 void plantForest(t_foret *f, int seed, int identique);
 void growSeasonInForest(t_foret *f, t_arbre_foret *a);
+void growForestSeason(t_foret *f);
+void simulateForest(t_foret *f, int S);
+void freeForest(t_foret *f);
 
 #endif //FORET_FORET_H

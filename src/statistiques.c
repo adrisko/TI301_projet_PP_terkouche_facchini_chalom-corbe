@@ -299,3 +299,102 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur)
+{
+    int *effectifs = malloc(nb_classes * sizeof(int));
+    double min, max, largeur;
+    int i, classe;
+
+    for (i = 0; i < nb_classes; i++)
+    {
+        effectifs[i] = 0;
+    }
+
+    if (n <= 0)
+    {
+        *p_min = 0.0;
+        *p_largeur = 0.0;
+        return effectifs;
+    }
+
+    min = v[0];
+    max = v[0];
+    for (i = 1; i < n; i++)
+    {
+        if (v[i] < min)
+            min = v[i];
+        if (v[i] > max)
+            max = v[i];
+    }
+
+    largeur = (max - min) / nb_classes;
+    *p_min = min;
+    *p_largeur = largeur;
+
+    if (largeur == 0.0)
+    {
+        effectifs[0] = n;
+        return effectifs;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        classe = (int)((v[i] - min) / largeur);
+        if (classe >= nb_classes)
+        {
+            classe = nb_classes - 1;
+        }
+        else if (classe < 0)
+        {
+            classe = 0;
+        }
+        effectifs[classe] = effectifs[classe] + 1;
+    }
+
+    return effectifs;
+}
+
+void displayHistogram(int effectifs[], int nb_classes, double min, double largeur)
+{
+    int max_eff = 0;
+    int i, j, nb_dieses;
+    double borne_inf, borne_sup;
+
+    for (i = 0; i < nb_classes; i++)
+    {
+        if (effectifs[i] > max_eff)
+        {
+            max_eff = effectifs[i];
+        }
+    }
+
+    for (i = 0; i < nb_classes; i++)
+    {
+        borne_inf = min + i * largeur;
+        borne_sup = min + (i + 1) * largeur;
+
+        if (i == nb_classes - 1)
+        {
+            printf("[%9.3f ; %9.3f] %6d ", borne_inf, borne_sup, effectifs[i]);
+        }
+        else
+        {
+            printf("[%9.3f ; %9.3f[ %6d ", borne_inf, borne_sup, effectifs[i]);
+        }
+
+        if (max_eff > 0)
+        {
+            nb_dieses = (int)((double)effectifs[i] / max_eff * 50.0 + 0.5);
+        }
+        else
+        {
+            nb_dieses = 0;
+        }
+
+        for (j = 0; j < nb_dieses; j++)
+        {
+            printf("#");
+        }
+        printf("\n");
+    }
+}

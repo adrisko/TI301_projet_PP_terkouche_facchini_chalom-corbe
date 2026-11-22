@@ -1,0 +1,27 @@
+[33m6073d05[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m statisque.c et .h redigée
+[33m93e457d[m campagne.c et .h redigée
+[33m716cbce[m Partie 3 : fichiers fournis
+[33mc6c03e4[m Merge pull request #2 from adrisko/Ahcene_P2
+[33m657d3b2[m[33m ([m[1;31morigin/Ahcene_P2[m[33m)[m feat: ajout de growForestSeason, simulateForest et freeForest
+[33m73e1d38[m fix: angle en double dans growBudInLight pour retrouver la forêt d'exemple
+[33mbe8f88e[m feat: ajout de growSeasonInForest
+[33m2067d85[m feat: ajout de plantForest
+[33m8530c4f[m feat: ajout de computeLight et getLight
+[33mf30b1a9[m Merge pull request #1 from adrisko/Ahcene_P2
+[33m8938bdb[m test: ajout des cas construits à la main de l'étape 4
+[33ma4a582f[m feat: ajout de addToGrid et addTreeToGrid
+[33m3d77f43[m feat: ajout de la structure t_foret et de createForest
+[33mfc3d6da[m test: ajout du test automatique de l'étape 3
+[33m5af34bf[m feat: ajout de growSeason
+[33m76eea1f[m feat: ajout de growBudInLight
+[33maf36993[m feat: ajout de howManyBranchesInLight
+[33m600b475[m feat: ajout de createForestTree et freeForestTree
+[33me921a84[m feat: ajout de freeBranches
+[33m005fe46[m feat: ajout de computeTop, computeXMin et computeXMax
+[33me31682d[m feat: ajout de countBranches, computeHeight et countBuds
+[33m582f75a[m feat: structure t_arbre_foret et prototypes de l'étape 1
+[33m85fb664[m Redaction sauver_arbre.c
+[33mffa7fee[m Redaction Croissance_step.C et .h
+[33m695a897[m correction Croissance_step.C
+[33m1eb2d39[m Redaction Croissance.C et .h
+[33m783e152[m Initial commit

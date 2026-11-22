@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include "foret.h"
+#include "alea.h"
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -112,4 +113,40 @@ void computeLight(t_foret *f)
 double getLight(t_foret *f, t_rameau *r)
 {
     return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
+}
+
+void plantForest(t_foret *f, int seed, int identique)
+{
+    int i;
+    float x, y;
+    t_rameau *pied;
+
+    /* l'arbre i est planté en x = i * E + E / 2, avec un pied d'altitude 1 */
+    for (i = 0; i < f->K; i++)
+    {
+        x = i * f->E + f->E / 2.0;
+        f->arbres[i] = createForestTree(i, x, 1, seed);
+    }
+
+    /* createTree a réinitialisé le hasard pour chaque arbre : une seule fois pour toute la forêt */
+    randomInit(seed);
+
+    /* altitude du pied tirée au hasard entre 0,5 et 1,5, de l'arbre 0 à l'arbre K - 1 */
+    if (identique == 0)
+    {
+        for (i = 0; i < f->K; i++)
+        {
+            y = randomBetween(0.5, 1.5);
+            pied = f->arbres[i].step.arbre.pied;
+            pied->y = y;
+            pied->longueur = y;
+            f->arbres[i].cime = y;
+        }
+    }
+
+    /* chaque pied est ajouté à la grille, à son altitude définitive */
+    for (i = 0; i < f->K; i++)
+    {
+        addToGrid(f, f->arbres[i].step.arbre.pied);
+    }
 }

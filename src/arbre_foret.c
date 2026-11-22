@@ -133,7 +133,8 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
 {
     int i;
     int cote;
-    float dir, angle, u, longueur;
+    float dir, u, longueur;
+    double angle;    /* en double : on garde la précision du tirage */
     t_rameau *fils;
 
     b->p_fils = malloc(n * sizeof(t_rameau *));

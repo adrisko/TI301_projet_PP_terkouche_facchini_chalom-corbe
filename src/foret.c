@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "foret.h"
 #include "alea.h"
+#include "croissance_lumiere.h"
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -149,4 +150,46 @@ void plantForest(t_foret *f, int seed, int identique)
     {
         addToGrid(f, f->arbres[i].step.arbre.pied);
     }
+}
+
+void growSeasonInForest(t_foret *f, t_arbre_foret *a)
+{
+    t_queue nouvelle;
+    t_rameau *b;
+    double lumiere;
+    int n, i;
+
+    /* la saison augmente même si l'arbre est tronqué */
+    a->step.saison = a->step.saison + 1;
+
+    /* un arbre tronqué ne pousse plus et ne fait aucun tirage */
+    if (a->tronque == 1)
+        return;
+
+    nouvelle = createEmptyQueue();
+    while (!isEmptyQueue(a->step.bourgeons))
+    {
+        b = dequeue(&(a->step.bourgeons));
+        lumiere = getLight(f, b);    /* lumière de la case du bourgeon */
+
+        if (canGrowInLight(lumiere))
+        {
+            n = howManyBranchesInLight(lumiere);
+            growBudInLight(a, b, n, lumiere);
+            for (i = 0; i < n; i++)
+            {
+                addToGrid(f, b->p_fils[i]);    /* chaque nouveau rameau est ajouté à la grille */
+                enqueue(&nouvelle, b->p_fils[i]);
+            }
+        }
+        else
+        {
+            enqueue(&nouvelle, b);
+        }
+    }
+    a->step.bourgeons = nouvelle;
+
+    /* un arbre qui a au moins P_max rameaux est tronqué */
+    if (a->step.arbre.nb_rameaux >= f->P_max)
+        a->tronque = 1;
 }

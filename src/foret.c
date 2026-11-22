@@ -87,3 +87,29 @@ void addTreeToGrid(t_foret *f, t_rameau *r)
         addTreeToGrid(f, r->p_fils[i]);
     }
 }
+
+void computeLight(t_foret *f)
+{
+    int r, c, k;
+    double lum;
+
+    for (c = 0; c < f->C; c++)
+    {
+        lum = 1.0;
+        /* on descend dans la colonne : une case reçoit la lumière laissée par les rangées au-dessus */
+        for (r = f->HMAX - 1; r >= 0; r--)
+        {
+            f->lumiere[r][c] = lum;
+            /* les extrémités de cette case font de l'ombre aux rangées en dessous */
+            for (k = 0; k < f->occupation[r][c]; k++)
+            {
+                lum = lum * (1 - f->A);
+            }
+        }
+    }
+}
+
+double getLight(t_foret *f, t_rameau *r)
+{
+    return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
+}
